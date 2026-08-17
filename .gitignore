@@ -1,0 +1,75 @@
+# ==========================================
+# Hybrid Device Locator - Root Gitignore
+# ==========================================
+
+# --- Python / FastAPI ---
+.venv/
+venv/
+ENV/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.tox/
+.coverage
+htmlcov/
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Node / React / Web-Dashboard ---
+node_modules/
+**/node_modules/
+dist/
+build/
+.next/
+.nuxt/
+out/
+.docusaurus/
+.npm
+.eslintcache
+
+# --- Android Studio / Gradle / Kotlin ---
+.gradle/
+**/build/
+local.properties
+.idea/
+*.apk
+*.aar
+captures/
+.navigation/
+*.keystore
+*.jks
+*.key
+*.pem
+.cxx/
+**/app/build/
+gradle-local-properties-*.html
+
+# --- IDEs / Editors ---
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# --- Environments & Secrets ---
+.env
+.env.local
+.env.*.local
+config.json
+secrets.py
+*.private
+*password*
+*credential*
+
+# --- Datasets ---
+*.csv
+*.csv.gz
+backend/dataset/
+

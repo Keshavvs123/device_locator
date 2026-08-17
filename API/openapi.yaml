@@ -1,0 +1,377 @@
+openapi: 3.0.3
+info:
+  title: Real-Time Mobile Localization System API
+  description: >
+    REST APIs for the Real-Time Mobile Tracking & Cellular Trilateration Localization System.
+    This API allows devices to post GPS and cellular telemetry, and dashboards to retrieve
+    real-time positions, track paths history, statistics, and list cellular towers.
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000
+    description: Local Development Server
+  - url: http://10.0.2.2:5000
+    description: Android Emulator Loopback Address
+paths:
+  /api/location:
+    post:
+      summary: Upload device location and signal telemetry
+      description: >
+        Receives current GPS data, serving cell tower parameters, and neighboring cell signals.
+        Trilaterates cellular signals server-side using NumPy/SciPy and saves coordinates.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LocationPayload'
+      responses:
+        '201':
+          description: Location updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  update_id:
+                    type: integer
+                    example: 24
+                  trilateration:
+                    type: object
+                    properties:
+                      lat:
+                        type: number
+                        format: double
+                        example: 37.77652
+                      lon:
+                        type: number
+                        format: double
+                        example: -122.41843
+                      accuracy:
+                        type: number
+                        format: double
+                        example: 45.2
+                      towers_used:
+                        type: integer
+                        example: 3
+        '400':
+          description: Missing required fields or invalid JSON
+  /api/latest:
+    get:
+      summary: Get the latest telemetry for a device
+      parameters:
+        - name: device_id
+          in: query
+          required: false
+          schema:
+            type: string
+            default: android_test_01
+      responses:
+        '200':
+          description: Latest telemetry update returned successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocationUpdateResponse'
+        '404':
+          description: No updates found for device
+  /api/history:
+    get:
+      summary: Retrieve chronological location history for a device
+      parameters:
+        - name: device_id
+          in: query
+          required: false
+          schema:
+            type: string
+            default: android_test_01
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 100
+        - name: start_time
+          in: query
+          required: false
+          schema:
+            type: integer
+            description: Timestamp filter in milliseconds
+        - name: end_time
+          in: query
+          required: false
+          schema:
+            type: integer
+            description: Timestamp filter in milliseconds
+      responses:
+        '200':
+          description: Historical entries returned
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LocationUpdateResponse'
+  /api/statistics:
+    get:
+      summary: Calculate distance and speed telemetry analytics
+      parameters:
+        - name: device_id
+          in: query
+          required: false
+          schema:
+            type: string
+            default: android_test_01
+      responses:
+        '200':
+          description: Analytics returned successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  distance_km:
+                    type: number
+                    format: double
+                    example: 2.34
+                  avg_speed_kmh:
+                    type: number
+                    format: double
+                    example: 12.5
+                  max_speed_kmh:
+                    type: number
+                    format: double
+                    example: 24.3
+                  avg_rssi:
+                    type: integer
+                    example: -75
+                  avg_gps_accuracy:
+                    type: number
+                    format: double
+                    example: 4.8
+                  avg_visible_towers:
+                    type: number
+                    format: double
+                    example: 3.2
+                  update_frequency_sec:
+                    type: number
+                    format: double
+                    example: 5.0
+  /api/cellinfo:
+    get:
+      summary: Get all simulated cell tower coordinates
+      responses:
+        '200':
+          description: List of registered towers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CellTower'
+  /api/health:
+    get:
+      summary: Endpoint to check backend health status
+      responses:
+        '200':
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: healthy
+                  timestamp:
+                    type: string
+                    format: date-time
+                  database:
+                    type: string
+                    example: connected
+
+components:
+  schemas:
+    LocationPayload:
+      type: object
+      required:
+        - device_id
+        - timestamp
+      properties:
+        device_id:
+          type: string
+          example: android_test_01
+        device_name:
+          type: string
+          example: Pixel 6 Pro
+        timestamp:
+          type: integer
+          format: int64
+          example: 1781878800000
+        gps:
+          type: object
+          properties:
+            lat:
+              type: number
+              format: double
+              example: 37.77492
+            lon:
+              type: number
+              format: double
+              example: -122.41941
+            accuracy:
+              type: number
+              format: double
+              example: 4.2
+            speed:
+              type: number
+              format: double
+              example: 1.5
+        network:
+          type: object
+          properties:
+            type:
+              type: string
+              example: 4G LTE
+            battery:
+              type: integer
+              example: 85
+            cell_id:
+              type: integer
+              example: 1001
+            lac:
+              type: integer
+              example: 100
+            mcc:
+              type: integer
+              example: 310
+            mnc:
+              type: integer
+              example: 260
+            rssi:
+              type: integer
+              example: -72
+        neighbors:
+          type: array
+          items:
+            type: object
+            properties:
+              cell_id:
+                type: integer
+                example: 1002
+              lac:
+                type: integer
+                example: 100
+              rssi:
+                type: integer
+                example: -85
+        is_online:
+          type: boolean
+          default: true
+          example: true
+
+    LocationUpdateResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 12
+        device_id:
+          type: string
+          example: android_test_01
+        timestamp:
+          type: integer
+          format: int64
+          example: 1781878800000
+        gps:
+          type: object
+          nullable: true
+          properties:
+            lat:
+              type: number
+              format: double
+            lon:
+              type: number
+              format: double
+            accuracy:
+              type: number
+              format: double
+            speed:
+              type: number
+              format: double
+        network:
+          type: object
+          nullable: true
+          properties:
+            type:
+              type: string
+            battery:
+              type: integer
+            cell_id:
+              type: integer
+            lac:
+              type: integer
+            mcc:
+              type: integer
+            mnc:
+              type: integer
+            rssi:
+              type: integer
+        estimate:
+          type: object
+          nullable: true
+          properties:
+            lat:
+              type: number
+              format: double
+            lon:
+              type: number
+              format: double
+            accuracy:
+              type: number
+              format: double
+        is_online:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        neighbors:
+          type: array
+          items:
+            type: object
+            properties:
+              cell_id:
+                type: integer
+              lac:
+                type: integer
+              rssi:
+                type: integer
+
+    CellTower:
+      type: object
+      properties:
+        cell_id:
+          type: integer
+          example: 1001
+        lac:
+          type: integer
+          example: 100
+        mcc:
+          type: integer
+          example: 310
+        mnc:
+          type: integer
+          example: 260
+        latitude:
+          type: number
+          format: double
+          example: 37.7800
+        longitude:
+          type: number
+          format: double
+          example: -122.4120
+        carrier:
+          type: string
+          example: T-Mobile SF Core

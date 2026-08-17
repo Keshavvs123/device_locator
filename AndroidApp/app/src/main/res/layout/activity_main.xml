@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#121620">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:gravity="center_horizontal">
+
+        <!-- ===================================================== -->
+        <!-- HEADER                                                -->
+        <!-- ===================================================== -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="TeleLocate Tracker"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Hybrid GPS + Cell + BLE Locator"
+            android:textColor="#9CA3AF"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="16dp" />
+
+
+        <!-- ===================================================== -->
+        <!-- SERVER CONFIGURATION                                  -->
+        <!-- ===================================================== -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1F2937"
+            android:padding="12dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SERVER CONFIGURATION"
+                android:textColor="#3B82F6"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <EditText
+                android:id="@+id/edit_server_url"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Server URL (e.g. http://192.168.1.37:5000/)"
+                android:textColorHint="#4B5563"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:inputType="textUri" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Format: http://&lt;your_laptop_ip&gt;:5000/"
+                android:textColor="#9CA3AF"
+                android:textSize="10sp"
+                android:layout_marginBottom="8dp" />
+
+            <EditText
+                android:id="@+id/edit_device_id"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Unique Device ID (e.g. device_name)"
+                android:textColorHint="#4B5563"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:inputType="text"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Spinner
+                    android:id="@+id/spinner_country_code"
+                    android:layout_width="90dp"
+                    android:layout_height="48dp"
+                    android:backgroundTint="#FFFFFF"
+                    android:layout_gravity="center_vertical" />
+
+                <EditText
+                    android:id="@+id/edit_phone_number"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="Phone Number (e.g. 9876543210)"
+                    android:textColorHint="#4B5563"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:inputType="phone"
+                    android:layout_gravity="center_vertical" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+
+
+<!-- ===================================================== -->
+<!-- DEVICE RECOVERY                                      -->
+<!-- ===================================================== -->
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#1F2937"
+    android:padding="12dp"
+    android:layout_marginBottom="12dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="DEVICE RECOVERY"
+        android:textColor="#F59E0B"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <EditText
+        android:id="@+id/edit_recovery_phone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Phone Number"
+        android:textColorHint="#6B7280"
+        android:textColor="#FFFFFF"
+        android:textSize="13sp"
+        android:inputType="phone"
+        android:singleLine="true"
+        android:layout_marginBottom="8dp" />
+
+    <EditText
+        android:id="@+id/edit_recovery_code"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Recovery Code"
+        android:textColorHint="#6B7280"
+        android:textColor="#FFFFFF"
+        android:textSize="13sp"
+        android:inputType="text"
+        android:singleLine="true"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btn_find_device"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Find Device"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#F59E0B" />
+
+    <TextView
+        android:id="@+id/txt_recovery_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Enter phone number and recovery code to locate your device."
+        android:textColor="#9CA3AF"
+        android:textSize="11sp"
+        android:layout_marginTop="8dp" />
+
+</LinearLayout>
+
+        <!-- ===================================================== -->
+        <!-- TRACKING CONTROL                                     -->
+        <!-- ===================================================== -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2"
+            android:layout_marginBottom="12dp">
+
+            <Button
+                android:id="@+id/btn_start_tracking"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Start"
+                android:backgroundTint="#10B981"
+                android:textColor="#FFFFFF"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btn_stop_tracking"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Stop"
+                android:enabled="false"
+                android:backgroundTint="#EF4444"
+                android:textColor="#FFFFFF"
+                android:layout_marginStart="6dp" />
+
+        </LinearLayout>
+
+
+        <!-- ===================================================== -->
+        <!-- STATUS DISPLAY                                       -->
+        <!-- ===================================================== -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1F2937"
+            android:padding="12dp"
+            android:gravity="center"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:id="@+id/txt_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Status: Inactive"
+                android:textColor="#9CA3AF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:id="@+id/txt_cache_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cached Unsynced Logs: 0"
+                android:textColor="#9CA3AF"
+                android:textSize="11sp" />
+
+        </LinearLayout>
+
+
+        <!-- ===================================================== -->
+        <!-- LOCATION SUMMARY                                     -->
+        <!-- ===================================================== -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1F2937"
+            android:padding="12dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="LOCATION STATUS"
+                android:textColor="#3B82F6"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/txt_location_source"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Source: Waiting..."
+                android:textColor="#10B981"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txt_location_coordinates"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Latitude: --&#10;Longitude: --"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:layout_marginTop="5dp" />
+
+            <TextView
+                android:id="@+id/txt_location_accuracy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Accuracy: --"
+                android:textColor="#9CA3AF"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/txt_gps_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="GPS: Checking..."
+                android:textColor="#9CA3AF"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp" />
+
+        </LinearLayout>
+
+
+        <!-- ===================================================== -->
+        <!-- REAL-TIME MAP                                        -->
+        <!-- ===================================================== -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1F2937"
+            android:padding="8dp"
+            android:layout_marginBottom="12dp">
+
+            <!-- MAP HEADER -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="6dp"
+                android:padding="4dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="REAL-TIME MONITOR MAP"
+                    android:textColor="#3B82F6"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/txt_map_source"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Source: -"
+                    android:textColor="#10B981"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+
+            <!-- GOOGLE MAP -->
+
+            <fragment
+                android:id="@+id/map"
+                android:name="com.google.android.gms.maps.SupportMapFragment"
+                android:layout_width="match_parent"
+                android:layout_height="320dp" />
+
+
+            <!-- MAP DETAILS -->
+
+            <TextView
+                android:id="@+id/txt_map_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Last Location: -"
+                android:textColor="#9CA3AF"
+                android:textSize="10sp"
+                android:layout_marginTop="6dp"
+                android:padding="2dp" />
+
+
+            <!-- FULL MAP BUTTON -->
+
+            <Button
+                android:id="@+id/btn_open_full_map"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Open Full Map"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#2563EB"
+                android:layout_marginTop="8dp" />
+
+        </LinearLayout>
+
+
+        <!-- ===================================================== -->
+        <!-- CELLULAR INFORMATION                                 -->
+        <!-- ===================================================== -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1F2937"
+            android:padding="12dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CELLULAR POSITIONING"
+                android:textColor="#3B82F6"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/txt_network_type"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Network: --"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/txt_mcc_mnc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="MCC: --   MNC: --"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/txt_tac"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TAC/LAC: --"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/txt_cell_id"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cell ID: --"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/txt_signal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Signal: --"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp" />
+
+        </LinearLayout>
+
+
+        <!-- ===================================================== -->
+        <!-- ACADEMIC NOTICE                                     -->
+        <!-- ===================================================== -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Academic Project Notice:&#10;This app requires location permission to scan cells and estimate signal positioning. Location updates are securely cached locally during offline periods."
+            android:textColor="#4B5563"
+            android:textSize="9sp"
+            android:gravity="center"
+            android:layout_marginBottom="12dp" />
+
+    </LinearLayout>
+
+</ScrollView>
