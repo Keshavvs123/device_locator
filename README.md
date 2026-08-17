@@ -1,27 +1,30 @@
-# Real-Time Mobile Localization System Using GPS and Cellular Network Information
+# Hybrid GPS + Cellular + Bluetooth Device Locator Hub
 
-A production-quality real-time mobile tracking and cellular localization system. This system tracks only the user's Android device (with permission) by acquiring GPS coordinates and cellular network details (Cell ID, LAC/TAC, MCC, MNC, RSSI). The backend maps these details to simulated cell tower locations in a database and estimates coordinates using a Levenberg-Marquardt trilateration solver (NumPy/SciPy), displaying updates on an interactive Leaflet dark-themed dashboard.
+A production-quality real-time mobile tracking and cellular/Bluetooth localization system. The system tracks the user's Android device (with permission) by acquiring GPS coordinates, cell tower telemetry (MCC, MNC, LAC/TAC, CID), and BLE offline advertising keys, displaying updates in real-time on a Vite + React dashboard.
 
 ---
 
 ## Key Features
 
-1. **Android Client Application (Java)**:
+1. **Android Client Application (Kotlin)**:
    - Real-time GPS and cellular signal scanning.
    - Foreground Service for background telemetry tracking.
    - Room Database local caching for offline storage.
    - WorkManager scheduling for automated syncing when network recovers.
-   - User-configurable backend endpoints and tracked Device IDs.
+   - Built-in map overlays and configuration settings.
 
-2. **Backend Server (Python Flask)**:
+2. **Backend Server (FastAPI)**:
    - REST API interface to receive client location packages.
    - SciPy and NumPy mathematical trilateration engine.
-   - SQLAlchemy ORM compatible with SQLite/PostgreSQL database engines.
-   - Interactive Dark-Theme Web Dashboard serving Leaflet maps, Chart.js metrics, and CSV reporting.
+   - PostgreSQL integration (with local SQLite fallback).
+   - Real-time WebSocket event broadcaster.
+   - **OpenCelliD API integration** for dynamic, real-time cell geolocation queries.
+   - **Bluetooth Offline Tracking**: Privacy-preserving rotating daily BLE IDs and crowdsourced scans recovery.
 
-3. **Integrated Web Route Simulator**:
-   - A browser-based mock route simulator centered in San Francisco.
-   - Simulates signal loss, shadowing path loss, and streams location packages to test the entire system in real-time without requiring a physical device.
+3. **Vite React Web Dashboard**:
+   - Modern, responsive dark-mode Leaflet map.
+   - WebSocket listener for instant marker updates and trails.
+   - Active telemetry sidebars showing signal quality and battery.
 
 ---
 
@@ -29,68 +32,59 @@ A production-quality real-time mobile tracking and cellular localization system.
 
 ```
 device_locator/
-├── AndroidApp/          # Android Studio Project Source Code (Java)
-│   ├── app/             # Application Module (Retrofit, Room, FusedLocation)
-│   └── build.gradle     # Gradle Build scripts
-├── Backend/             # Python Flask REST API server
-│   ├── app.py           # REST APIs, dashboard routes, server bootstrapper
-│   ├── config.py        # Environmental configurations
-│   ├── database.py      # SQLAlchemy schemas, SQLite seeding
-│   ├── requirements.txt # Python dependency file
-│   └── trilateration.py # NumPy/SciPy trilateration math model
-├── Dashboard/           # Front-end static assets & templates
-│   ├── static/css       # Premium Dark Theme stylesheet
-│   ├── static/js        # Leaflet, ChartJS and mock route Javascript code
-│   └── templates        # Dashboard dashboard HTML template
-├── Database/            # Server SQL resources
-│   ├── schema.sql       # Database table definitions
-│   └── seed_data.sql    # Seed file containing simulated SF towers
-├── API/                 # API documentation
-│   └── openapi.yaml     # OpenAPI 3.0 specs for API endpoints
-├── Documentation/       # Technical specs and manual documents
-│   ├── SRS.md           # Software Requirements Specification
-│   ├── SystemDesign.md  # Sequence, Class, and ER diagrams
-│   ├── UserManual.md    # Installation and compilation guides
-│   └── TestingReport.md # QA test plan and unit validations
-├── Testing/             # Testing tools
-│   ├── test_backend.py  # Python unittest suite
-│   └── generate_mock_data.py # CLI mock telemetry streaming script
-└── README.md            # Project overview and quickstart instructions
+├── AndroidApp/          # Android Studio Kotlin Project
+├── backend/             # FastAPI REST & WebSockets Backend Server
+├── web-dashboard/       # Vite React Web Dashboard Source Code
+├── API/                 # OpenAPI specification documentation
+├── Documentation/       # Technical design specs and user manuals
+├── Database/            # SQL schema & seeding resources
+├── Testing/             # Automated test scripts
+└── README.md            # Main project document
 ```
+
+---
+
+## 👥 Keshav & Nandani Collaboration Guidelines
+
+To work in parallel without merge conflicts, tasks are split 50/50:
+
+### 🎨 Nandani's Contribution Area (Frontend & Client UI)
+Nandani focuses on the **React Web Dashboard** and **Android Client UI**, enhancing the visualization, map markers, and settings screens.
+
+*   `web-dashboard/src/components/DeviceMap.jsx`: Enhance map layers, Leaflet trails, and coordinates centering.
+*   `web-dashboard/src/components/TelemetrySidebar.jsx`: Add battery level trend charts or signal RSSI gauges.
+*   `AndroidApp/app/src/main/res/layout/activity_main.xml`: Customize buttons, UI controls, and text sizes.
+
+### ⚙️ Keshav's Contribution Area (Backend, Database & Security)
+Keshav focuses on the **FastAPI Backend**, security validations, database query tuning, and mathematical optimization.
+
+*   `backend/app/api/location.py`: Optimize PostgreSQL index queries and secure WebSocket connection states.
+*   `backend/app/algorithms/estimation.py`: Refine path loss formulas ($\eta$) and weighted centroid math.
+*   `backend/app/database/database.py`: Configure PostgreSQL connection pools and migrate tables.
 
 ---
 
 ## Quickstart Guide
 
-### 1. Start Flask Backend
+### 1. Start FastAPI Backend
 From the root project directory:
 ```bash
-cd Backend
-pip install -r requirements.txt
-python app.py
+cd backend
+$env:DATABASE_URL="sqlite:///./device_locator.db"
+$env:OPENCELLID_API_KEY="your_api_key"
+..\.venv\Scripts\uvicorn app.main:app --reload --host 0.0.0.0 --port 5000
 ```
-*The server will start on `http://localhost:5000` and automatically initialize and seed the SQLite database.*
 
 ### 2. Run Backend Unit Tests
 From the root directory:
 ```bash
-python -m unittest Testing/test_backend.py
+.venv\Scripts\python -m pytest backend/tests/test_auth.py
 ```
 
-### 3. Open Web Dashboard & Run Simulation
-1. Open your browser and navigate to `http://localhost:5000/`.
-2. To demonstrate real-time localization immediately, click the yellow **"Run Mock Route Simulation"** button in the lower-left overlay on the map.
-3. You will observe blue markers (GPS), green markers (Cellular Trilateration Estimates), dashed tower connections, speed telemetry, and live signal charts populating in real-time.
-
----
-
-## Technical Specifications
-
-### Mathematical Model (Cellular Trilateration)
-Estimates receiver coordinates $(x, y)$ by minimizing the error residuals relative to $N \ge 3$ tower coordinates $(x_i, y_i)$:
-
-$$d_i = 10^{\frac{A - RSSI_i}{10 \cdot \eta}}$$
-
-$$\min_{x, y} \sum_{i=1}^N \left( \sqrt{(x - x_i)^2 + (y - y_i)^2} - d_i \right)^2$$
-
-Linearizes the equations using Least Squares to identify an initial guess $(x_0, y_0)$, and refines using SciPy's `scipy.optimize.least_squares` optimization.
+### 3. Start React Web Dashboard
+From the root directory:
+```bash
+cd web-dashboard
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your web browser.
